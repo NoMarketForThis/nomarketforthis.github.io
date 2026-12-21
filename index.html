@@ -101,7 +101,7 @@ label{display:block;font-weight:800;margin:0 0 6px}
     </div>
     <div class="card">
       <label for="base">This page's public link</label>
-      <input class="field" id="base" type="url" inputmode="url" autocomplete="off" placeholder="https://kyle-b-palmer.github.io/">
+      <input class="field" id="base" type="url" inputmode="url" autocomplete="off" placeholder="This page's address">
       <p class="note" id="baseNote">Already filled in with this page's address.</p>
       <div id="rows"></div>
       <button class="btn ghost add" id="add" type="button">Add a name</button>
@@ -226,11 +226,11 @@ const play = name => {
 
 // ---- maker ----
 const rowsEl = $("#rows"), baseEl = $("#base");
-const DEFAULT_BASE = "https://kyle-b-palmer.github.io/";
+const DEFAULT_BASE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "https://kyle-b-palmer.github.io/";
 let names = ["Mom", "Dad", "Sam"], sample = true;
 try { const s = JSON.parse(localStorage.getItem("mtl-names") || "null"); if (Array.isArray(s) && s.length) { names = s; sample = false; } } catch (e) {}
 try { baseEl.value = localStorage.getItem("mtl-base") || ""; } catch (e) {}
-if (!/^https?:\/\//i.test(baseEl.value.trim())) baseEl.value = DEFAULT_BASE;
+if (!/^https?:\/\//i.test(baseEl.value.trim()) || /github\.io/i.test(baseEl.value) && !baseEl.value.startsWith(DEFAULT_BASE)) baseEl.value = DEFAULT_BASE;
 const cleanBase = () => {
   const v = baseEl.value.trim() || DEFAULT_BASE;
   if (!/^https?:\/\/\S+$/i.test(v)) return "";
